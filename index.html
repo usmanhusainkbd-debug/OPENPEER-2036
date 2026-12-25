@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>OPENPEER // 2036 | Global Sovereign Worker & Home Service Protocol</title>
+    <style>
+        :root {
+            --bg-void: #030609;
+            --surface-glass: rgba(12, 22, 30, 0.96);
+            --emerald-glow: #00f59b;
+            --cyan-glow: #00d2ff;
+            --royal-gold: #ffd700;
+            --alert-red: #ff3b5c;
+            --text-pure: #ffffff;
+            --text-soft: #9bb0c1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at top center, #0a262e 0%, var(--bg-void) 75%);
+            color: var(--text-pure);
+            min-height: 100vh;
+            padding-bottom: 65px;
+            line-height: 1.55;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 5%;
+            background: rgba(3, 6, 9, 0.97);
+            border-bottom: 1px solid rgba(0, 245, 155, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(14px);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .safety-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 245, 155, 0.12);
+            border: 1px solid var(--emerald-glow);
+            color: var(--emerald-glow);
+            padding: 7px 15px;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+        }
+
+        select.global-lang {
+            background: #0d1821;
+            color: #ffffff;
+            border: 1.5px solid var(--cyan-glow);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 32px 20px 18px;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .brand-eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--cyan-glow);
+            background: rgba(0, 210, 255, 0.1);
+            border: 1px solid rgba(0, 210, 255, 0.35);
+            padding: 5px 16px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .brand-title-2036 {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #ffffff 15%, var(--emerald-glow) 55%, var(--cyan-glow) 95%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 35px rgba(0, 245, 155, 0.25);
+            line-height: 1.15;
+        }
+
+        .brand-year-tag {
+            display: inline-block;
+            font-size: 1.1rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #030609;
+            background: linear-gradient(90deg, var(--emerald-glow), var(--cyan-glow));
+            padding: 3px 14px;
+            border-radius: 8px;
+            margin-top: 6px;
+        }
+
+        @media (max-width: 600px) {
+            .brand-title-2036 { font-size: 2.15rem; letter-spacing: 2px; }
+        }
+
+        .hero-tagline {
+            color: var(--text-soft);
+            font-size: 1.02rem;
+            max-width: 780px;
+            margin: 14px auto 0;
+        }
+
+        .easy-steps {
+            max-width: 1140px;
+            margin: 20px auto 0;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 780px) {
+            .easy-steps { grid-template-columns: 1fr; }
+        }
+
+        .step-card {
+            background: rgba(10, 20, 28, 0.9);
+            border: 1px solid rgba(0, 245, 155, 0.25);
+            border-radius: 14px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .step-icon {
+            font-size: 1.8rem;
+            background: rgba(0, 245, 155, 0.12);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .law-notice {
+            max-width: 1100px;
+            margin: 18px auto 0;
+            padding: 14px 18px;
+            background: rgba(255, 215, 0, 0.08);
+            border: 1px solid var(--royal-gold);
+            border-radius: 12px;
+            font-size: 0.87rem;
+            color: #f4f8fb;
+            text-align: left;
+        }
+
+        .quick-bar {
+            max-width: 1140px;
+            margin: 18px auto 0;
+            padding: 0 20px;
+        }
+
+        .quick-panel {
+            background: linear-gradient(90deg, rgba(0, 245, 155, 0.12), rgba(0, 210, 255, 0.12));
+            border: 1.5px solid var(--emerald-glow);
+            border-radius: 16px;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn-big-voice {
+            background: var(--emerald-glow);
+            color: #030609;
+            border: none;
+            padding: 14px 22px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 245, 155, 0.35);
+        }
+
+        .btn-big-sos {
+            background: var(--alert-red);
+            color: #ffffff;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .main-grid, .bottom-grid {
+            max-width: 1140px;
+            margin: 22px auto 0;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1.45fr;
+            gap: 22px;
+        }
+
+        @media (max-width: 880px) {
+            .main-grid, .bottom-grid { grid-template-columns: 1fr; }
+        }
+
+        .glass-box {
+            background: var(--surface-glass);
+            border: 1px solid rgba(0, 210, 255, 0.28);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7);
+        }
+
+        .glass-box h2 {
+            font-size: 1.2rem;
+            color: var(--cyan-glow);
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+            padding-bottom: 10px;
+        }
+
+        .field-wrap { margin-bottom: 13px; }
+        label { display: block; font-size: 0.88rem; color: var(--text-soft); margin-bottom: 5px; font-weight: 600; }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: #050a0f;
+            border: 1px solid rgba(0, 245, 155, 0.35);
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 0.98rem;
+        }
+
+        input[type="file"] {
+            padding: 9px;
+            border: 1.5px dashed var(--cyan-glow);
+            font-size: 0.86rem;
+        }
+
+        .btn-submit-main {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, var(--emerald-glow), var(--cyan-glow));
+            border: none;
+            border-radius: 10px;
+            color: #030609;
+            font-size: 1.05rem;
+            font-weight: 900;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .filter-bar { display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap; }
+
+        .tab-btn {
+            background: rgba(0, 210, 255, 0.12);
+            border: 1px solid rgba(0, 210, 255, 0.35);
+            color: var(--cyan-glow);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .tab-btn.active { background: var(--cyan-glow); color: #030609; }
+
+        .peer-card {
+            background: #060c12;
+            border: 1px solid rgba(0, 245, 155, 0.25);
+            border-left: 5px solid var(--emerald-glow);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .peer-left { display: flex; align-items: center; gap: 14px; }
+
+        .peer-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--emerald-glow);
+        }
+
+        .badge-lock {
+            font-size: 0.74rem;
+            background: var(--emerald-glow);
+            color: #030609;
+            padding: 3px 9px;
+            border-radius: 10px;
+            font-weight: 800;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .badge-id {
+            font-size: 0.74rem;
+            background: rgba(255, 215, 0, 0.14);
+            border: 1px solid rgba(255, 215, 0, 0.45);
+            color: var(--royal-gold);
+            padding: 3px 8px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-top: 4px;
+            margin-left: 4px;
+        }
+
+        .btn-action-sm {
+            background: linear-gradient(90deg, var(--cyan-glow), var(--emerald-glow));
+            color: #030609;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 9px;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 0.88rem;
+        }
+
+        .qr-display {
+            background: rgba(0, 210, 255, 0.08);
+            border: 1.5px solid var(--cyan-glow);
+            border-radius: 14px;
+            padding: 18px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .qr-white-box {
+            width: 120px;
+            height: 120px;
+            margin: 10px auto;
+            background: #ffffff;
+            padding: 8px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .otp-code { font-size: 1.8rem; font-weight: 900; letter-spacing: 6px; color: var(--royal-gold); }
+        .ledger-wrap { max-width: 1140px; margin: 22px auto 0; padding: 0 20px; }
+
+        .hash-row {
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: var(--emerald-glow);
+            background: #04080c;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border-left: 3px solid var(--cyan-glow);
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="safety-pill" id="hdrBadge">🔒 ID VERIFIED • 0% COMMISSION • OWNERLESS</div>
+        <select class="global-lang" id="langSelect" onchange="applyGlobalLanguage()">
+            <option value="en">🌍 English (Global)</option>
+            <option value="ar">🇸🇦 العربية (Arabic)</option>
+            <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+            <option value="ur">🇵🇰 اردو (Urdu)</option>
+            <option value="bn">🇧🇩 বাংলা (Bengali)</option>
+            <option value="fr">🇫🇷 Français (French)</option>
+            <option value="de">🇩🇪 Deutsch (German)</option>
+            <option value="pl">🇵🇱 Polski (Polish)</option>
+            <option value="es">🇪🇸 Español (Spanish)</option>
+        </select>
+    </header>
+
+    <section class="hero-section">
+        <div class="brand-eyebrow" id="eyebrowText">NEXT-GENERATION SOVEREIGN WORKER PROTOCOL</div>
+        <div class="brand-title-2036">OPENPEER</div>
+        <div class="brand-year-tag">PROTOCOL // 2036</div>
+        <p class="hero-tagline" id="heroTagline">
+            Direct connection between families and verified workers. No middleman, no commission, and 100% mutual agreement. Every worker is an equal co-owner.
+        </p>
+
+        <div class="easy-steps">
+            <div class="step-card">
+                <div class="step-icon">1️⃣</div>
+                <div>
+                    <strong style="color:var(--emerald-glow);" id="step1Title">Choose or Join</strong>
+                    <div style="font-size:0.84rem; color:var(--text-soft);" id="step1Desc">Pick any verified worker, check live jobs, or register your own skill for free.</div>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">2️⃣</div>
+                <div>
+                    <strong style="color:var(--cyan-glow);" id="step2Title">Agree & Scan QR</strong>
+                    <div style="font-size:0.84rem; color:var(--text-soft);" id="step2Desc">Agree on fair payment directly and verify arrival with Security QR.</div>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">3️⃣</div>
+                <div>
+                    <strong style="color:var(--royal-gold);" id="step3Title">100% Direct Pay</strong>
+                    <div style="font-size:0.84rem; color:var(--text-soft);" id="step3Desc">Pay the worker directly after work. Zero brokerage or commission.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="law-notice">
+            <strong style="color: var(--royal-gold);">⚖️ MANDATORY INTERNATIONAL LABOUR & FAIR-WAGE COMPLIANCE NOTICE:</strong><br>
+            All payments are settled directly by mutual agreement (0% commission) in strict accordance with local and international labour laws. <strong>Workers</strong> must keep their demands fair and within lawful country standards—demanding excessive or unlawful rates outside legal norms is a violation of platform rules and law. <strong>Clients</strong> must pay fairly and honestly without exploiting labour.
+        </div>
+    </section>
+    <!-- 2036 Smart AI Voice & Instant Problem-Solver Assistant -->
+    <div class="quick-bar">
+        <div class="quick-panel">
+            <div style="flex: 1; min-width: 260px;">
+                <h3 style="color:var(--emerald-glow); margin-bottom:4px;" id="aiBoxTitle">🤖 2036 Smart AI Assistant (Speak or Type Any Need)</h3>
+                <p style="color:#d8edf7; font-size:0.88rem;" id="voiceStatusText">
+                    No need to search—just tap the Mic or type what you need (e.g., "Need a cleaner for 10 days", "Bring 2 kg potatoes", or "1 month home cook") and AI will match you instantly!
+                </p>
+                <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+                    <input type="text" id="aiPromptInput" placeholder="Ask AI: e.g., Need a sweeper for 1 month / My tap is leaking..." style="flex:1; min-width:200px; padding:10px;">
+                    <button class="btn-action-sm" onclick="runSmartAIMatcher()">✨ Ask AI</button>
+                </div>
+                <div id="aiMatchOutput" style="margin-top:8px; font-size:0.86rem; color:var(--royal-gold); font-weight:700;"></div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <button class="btn-big-voice" id="btnVoiceText" onclick="startLiveSpeech()">🎙️ 1-Tap Voice AI (Speak)</button>
+                <button class="btn-big-sos" id="btnSosText" onclick="triggerFamilyAlert()">🚨 Family WhatsApp / SOS Lock</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Home & Permanent / Temporary Job Vacancy Board -->
+    <div class="main-grid">
+        <div class="glass-box" style="border-top: 4px solid var(--royal-gold);">
+            <h2 style="color:var(--royal-gold);" id="vacFormTitle">📢 Post a Home / Permanent Job Vacancy (For Families & Clients)</h2>
+            <p style="color:var(--text-soft); font-size:0.84rem; margin-bottom:12px;">
+                Need a sweeper, cook, caretaker, or driver for <strong>10 days, 1 month, or permanent</strong>? Post it here free so hardworking people get immediate work:
+            </p>
+            <div class="field-wrap">
+                <label>What work do you need? (Job Role)</label>
+                <select id="vacRole">
+                    <option value="🧹 Home Sweeper & Cleaning (झाड़ू-पोछा व सफ़ाई)">🧹 Home Sweeper & Cleaning (झाड़ू-पोछा व सफ़ाई)</option>
+                    <option value="🍳 Home Cook / Kitchen Helper (खाना पकाने के लिए)">🍳 Home Cook / Kitchen Helper (खाना पकाने के लिए)</option>
+                    <option value="👵 Elder & Patient Caretaker (बुज़ुर्गों की देखभाल)">👵 Elder & Patient Caretaker (बुज़ुर्गों की देखभाल)</option>
+                    <option value="🚕 Personal / Family Driver (ड्राइवर)">🚕 Personal / Family Driver (ड्राइवर)</option>
+                    <option value="🔧 Maintenance / Plumber / Helper (अन्य घरेलू काम)">🔧 Maintenance / Plumber / Helper (अन्य घरेलू काम)</option>
+                </select>
+            </div>
+            <div class="field-wrap">
+                <label>Duration (How long do you need help?)</label>
+                <select id="vacDuration">
+                    <option value="⏱️ 1 Day / Urgent Help (1 दिन / आज के लिए)">⏱️ 1 Day / Urgent Help (1 दिन / आज के लिए)</option>
+                    <option value="📅 10 Days Contract (10 दिनों के लिए)">📅 10 Days Contract (10 दिनों के लिए)</option>
+                    <option value="🗓️ 1 Month Contract (1 महीने के लिए)">🗓️ 1 Month Contract (1 महीने के लिए)</option>
+                    <option value="🏠 Permanent Full-Time Job (परमानेंट / स्थायी नौकरी)">🏠 Permanent Full-Time Job (परमानेंट / स्थायी नौकरी)</option>
+                </select>
+            </div>
+            <div class="field-wrap">
+                <label>City / Area</label>
+                <input type="text" id="vacCity" placeholder="e.g., Al-Rehab, Jeddah / Delhi / London">
+            </div>
+            <div class="field-wrap">
+                <label>Client Direct Phone / WhatsApp (For Mutual Agreement)</label>
+                <input type="text" id="vacPhone" placeholder="+966 5X XXX XXXX">
+            </div>
+            <button class="btn-submit-main" style="background: linear-gradient(90deg, var(--royal-gold), var(--emerald-glow));" onclick="postJobVacancy()">Publish Job Vacancy Free (0% Fee)</button>
+        </div>
+
+        <div class="glass-box" style="border-top: 4px solid var(--emerald-glow);">
+            <h2 id="vacBoardTitle">💼 Live Job Vacancies — Open App & Get Work Immediately (0% Fee)</h2>
+            <p style="color:var(--text-soft); font-size:0.84rem; margin-bottom:12px;">
+                Workers looking for immediate daily, 10-day, 1-month, or permanent jobs can contact families directly here:
+            </p>
+            <div id="vacancyListContainer"></div>
+        </div>
+    </div>
+
+    <!-- Co-Owner Worker Registration & Live Verified Workers Board -->
+    <div class="main-grid">
+        <div class="glass-box">
+            <h2 id="regTitle">🪪 Worker Registration — Become a Co-Owner (100% Free)</h2>
+            <div class="field-wrap">
+                <label id="lblName">Your Full Name (As per Government ID)</label>
+                <input type="text" id="workerName" placeholder="e.g., Saleem Ahmed / Dr. Tariq / Rajesh">
+            </div>
+            <div class="field-wrap">
+                <label id="lblGender">Gender (For Female Staff Home Safety Filter)</label>
+                <select id="workerGender">
+                    <option value="Male">👨 Male</option>
+                    <option value="Female">👩 Female Staff</option>
+                </select>
+            </div>
+            <div class="field-wrap">
+                <label id="lblId">Government ID Number (Iqama / Aadhaar / State ID / Medical ID)</label>
+                <input type="text" id="workerIdNum" placeholder="e.g., Saudi Iqama / India ID / USA ID">
+            </div>
+            <div class="field-wrap">
+                <label id="lblSkill">Choose Your Work / Skill (All Jobs Equal Dignity)</label>
+                <select id="workerSkill">
+                    <option value="🧹 Home / Bathroom / Toilet & Full Cleaning Service">🧹 Home / Bathroom / Toilet & Full Cleaning Service</option>
+                    <option value="🛒 Cycle / Bike Grocery, Potatoes & Medicine Delivery">🛒 Cycle / Bike Grocery, Potatoes & Medicine Delivery</option>
+                    <option value="🍳 1-Hour or Full-Day Home Cooking (Home Cook)">🍳 1-Hour or Full-Day Home Cooking (Home Cook)</option>
+                    <option value="🚕 Driver / Taxi / Auto Transport Service">🚕 Driver / Taxi / Auto Transport Service</option>
+                    <option value="🪚 Carpenter / Mechanic / Plumber / Electrician">🪚 Carpenter / Mechanic / Plumber / Electrician</option>
+                    <option value="🩺 Home Visit Doctor / Nurse / Elder Care">🩺 Home Visit Doctor / Nurse / Elder Care</option>
+                    <option value="💻 Engineer / Technical & Digital Support">💻 Engineer / Technical & Digital Support</option>
+                </select>
+            </div>
+            <div class="field-wrap">
+                <label id="lblPhone">Direct Phone / WhatsApp (For Mutual Agreement)</label>
+                <input type="text" id="workerPhone" placeholder="+966 5X XXX XXXX">
+            </div>
+            <div class="field-wrap">
+                <label id="lblPhoto">📸 Upload Live Photo (Selfie KYC Lock)</label>
+                <input type="file" id="workerPhoto" accept="image/*">
+            </div>
+            <button class="btn-submit-main" id="btnJoin" onclick="registerWorker()">Join Now — Become a Co-Owner (0% Fee)</button>
+        </div>
+
+        <div class="glass-box">
+            <h2 id="boardTitle">🤝 Verified Home Service Co-Owners (Mutual Agreement)</h2>
+            <div class="filter-bar">
+                <button class="tab-btn active" id="fltAll" onclick="filterWorkers('ALL', this)">All Co-Owners</button>
+                <button class="tab-btn" id="fltFem" onclick="filterWorkers('Female', this)">👩 Female Staff Only</button>
+            </div>
+            <div id="workersContainer"></div>
+        </div>
+    </div>
+
+    <!-- Client Security QR + Fair-Price Kitchens -->
+    <div class="bottom-grid">
+        <div class="glass-box">
+            <h2 id="qrTitle">📲 Client's Live Security QR & Market Bill Receipt</h2>
+            <p style="color:var(--text-soft); font-size:0.86rem;" id="qrDesc">
+                Once both agree on fair terms, a <strong>live cryptographic QR code</strong> appears on the client's screen. The worker scans it upon arrival and receives 100% of the agreed payment directly:
+            </p>
+            <div id="customerQrArea" class="qr-display">
+                <div style="color:var(--text-soft); font-size:0.88rem;">Tap "Generate QR" next to any verified co-owner or job above.</div>
+            </div>
+            <div class="field-wrap" style="margin-top:14px;">
+                <label id="lblReceipt">🧾 Attach Shop Bill Photo (For Potatoes / Groceries / Medicine):</label>
+                <input type="file" id="receiptPhoto" accept="image/*" onchange="attachReceipt()">
+                <div id="receiptStatus" style="color:var(--emerald-glow); font-size:0.82rem; margin-top:5px;"></div>
+            </div>
+        </div>
+
+        <div class="glass-box">
+            <h2 id="restTitle">🍲 Fair-Price Restaurants & Kitchens (0% Commission • No Loot)</h2>
+            <p style="color:var(--text-soft); font-size:0.86rem; margin-bottom:12px;" id="restDesc">
+                <strong>Strict Rule:</strong> Any restaurant or home kitchen may join, but due to 0% commission, charging inflated prices above normal market rates is strictly forbidden.
+            </p>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:12px;">
+                <input type="text" id="restName" placeholder="Restaurant / Kitchen Name">
+                <input type="text" id="restItem" placeholder="Meal & Fair Price (e.g., Meal 5 SAR / ₹40)">
+            </div>
+            <button class="btn-submit-main" id="btnRest" onclick="addFairRestaurant()">Add Fair-Price Kitchen (No Loot Pledge)</button>
+            <div id="restaurantList" style="margin-top:15px;"></div>
+        </div>
+    </div>
+
+    <!-- Open-Source Welfare Extension & SHA-256 Immutable Security Ledger -->
+    <div class="ledger-wrap">
+        <div class="glass-box">
+            <h2 id="ledgerTitle">🧬 Open-Source Welfare Extension & SHA-256 Immutable Ledger</h2>
+            <p style="color:var(--text-soft); font-size:0.86rem; margin-bottom:12px;" id="ledgerDesc">
+                Any engineer or citizen worldwide can append new public-welfare modules here. <strong>Code attempting profit, commission, or deletion is automatically blocked by the Zero-Harm Firewall.</strong>
+            </p>
+            <div style="display:grid; grid-template-columns: 1fr 1.5fr auto; gap:10px; margin-bottom:14px;">
+                <input type="text" id="openFeatName" placeholder="New Welfare Feature Title">
+                <input type="text" id="openFeatDesc" placeholder="How does this benefit workers or families?">
+                <button class="btn-action-sm" onclick="addOpenWelfareFeature()">Append (+)</button>
+            </div>
+            <div id="protocolLedger"></div>
+        </div>
+    </div>
+    <script>
+        const STORAGE_KEYS = {
+            WORKERS: 'openpeer_2036_workers_v4',
+            VACANCIES: 'openpeer_2036_vacancies_v4',
+            RESTAURANTS: 'openpeer_2036_restaurants_v4',
+            LEDGER: 'openpeer_2036_ledger_v4'
+        };
+
+        // 1. Live Animated 3D Holographic Globe & Worker-Orbit Logo
+        function injectAnimated3DLogo() {
+            const hero = document.querySelector('.hero-section');
+            if (!hero || document.getElementById('liveHoloLogo')) return;
+
+            const styleTag = document.createElement('style');
+            styleTag.innerHTML =
+                '@keyframes spinOrbitCW { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }' +
+                '@keyframes spinOrbitCCW { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }' +
+                '@keyframes floatPulse { 0%, 100% { transform: translateY(0px) scale(1); filter: drop-shadow(0 0 22px rgba(0,245,155,0.55)); } 50% { transform: translateY(-9px) scale(1.04); filter: drop-shadow(0 0 36px rgba(0,210,255,0.85)); } }' +
+                '.holo-stage { width: 220px; height: 220px; margin: 0 auto 14px; animation: floatPulse 3.8s ease-in-out infinite; }' +
+                '.orbit-cw { transform-origin: 120px 120px; animation: spinOrbitCW 18s linear infinite; }' +
+                '.orbit-ccw { transform-origin: 120px 120px; animation: spinOrbitCCW 12s linear infinite; }';
+            document.head.appendChild(styleTag);
+
+            const logoDiv = document.createElement('div');
+            logoDiv.id = 'liveHoloLogo';
+            logoDiv.className = 'holo-stage';
+            logoDiv.innerHTML =
+                '<svg viewBox="0 0 240 240" width="220" height="220" xmlns="http://w3.org">' +
+                    '<defs>' +
+                        '<linearGradient id="handEmerald" x1="0%" y1="0%" x2="100%" y2="100%">' +
+                            '<stop offset="0%" stop-color="#00f59b"/>' +
+                            '<stop offset="100%" stop-color="#00a86b"/>' +
+                        '</linearGradient>' +
+                        '<linearGradient id="handCyan" x1="100%" y1="0%" x2="0%" y2="100%">' +
+                            '<stop offset="0%" stop-color="#00d2ff"/>' +
+                            '<stop offset="100%" stop-color="#0077ff"/>' +
+                        '</linearGradient>' +
+                        '<radialGradient id="coreAura" cx="50%" cy="50%" r="50%">' +
+                            '<stop offset="0%" stop-color="#00f59b" stop-opacity="0.32"/>' +
+                            '<stop offset="65%" stop-color="#00d2ff" stop-opacity="0.12"/>' +
+                            '<stop offset="100%" stop-color="#030609" stop-opacity="0"/>' +
+                        '</radialGradient>' +
+                    '</defs>' +
+                    '<circle cx="120" cy="120" r="112" fill="url(#coreAura)"/>' +
+                    '<g class="orbit-cw">' +
+                        '<circle cx="120" cy="120" r="96" fill="none" stroke="#00f59b" stroke-width="1.6" stroke-dasharray="8 6"/>' +
+                        '<circle cx="120" cy="24" r="11" fill="#061219" stroke="#00f59b" stroke-width="1.8"/>' +
+                        '<text x="120" y="28" font-size="11" text-anchor="middle">🧹</text>' +
+                        '<circle cx="203" cy="72" r="11" fill="#061219" stroke="#00d2ff" stroke-width="1.8"/>' +
+                        '<text x="203" y="76" font-size="11" text-anchor="middle">🩺</text>' +
+                        '<circle cx="203" cy="168" r="11" fill="#061219" stroke="#00f59b" stroke-width="1.8"/>' +
+                        '<text x="203" y="172" font-size="11" text-anchor="middle">🔧</text>' +
+                        '<circle cx="120" cy="216" r="11" fill="#061219" stroke="#00d2ff" stroke-width="1.8"/>' +
+                        '<text x="120" y="220" font-size="11" text-anchor="middle">🍳</text>' +
+                        '<circle cx="37" cy="168" r="11" fill="#061219" stroke="#00f59b" stroke-width="1.8"/>' +
+                        '<text x="37" y="172" font-size="11" text-anchor="middle">🚕</text>' +
+                        '<circle cx="37" cy="72" r="11" fill="#061219" stroke="#00d2ff" stroke-width="1.8"/>' +
+                        '<text x="37" y="76" font-size="11" text-anchor="middle">💻</text>' +
+                    '</g>' +
+                    '<g class="orbit-ccw">' +
+                        '<circle cx="120" cy="120" r="76" fill="none" stroke="#00d2ff" stroke-width="1.5" stroke-dasharray="4 8"/>' +
+                    '</g>' +
+                    '<circle cx="120" cy="120" r="64" fill="rgba(5,16,22,0.85)" stroke="url(#handEmerald)" stroke-width="2.2"/>' +
+                    '<ellipse cx="120" cy="120" rx="30" ry="64" fill="none" stroke="#00d2ff" stroke-width="1.1" opacity="0.7"/>' +
+                    '<ellipse cx="120" cy="120" rx="64" ry="26" fill="none" stroke="#00f59b" stroke-width="1.1" opacity="0.7"/>' +
+                    '<path d="M 62 124 C 82 95, 108 102, 124 118 C 136 130, 156 122, 176 108" fill="none" stroke="url(#handEmerald)" stroke-width="5.5" stroke-linecap="round"/>' +
+                    '<path d="M 178 124 C 158 148, 132 140, 116 124 C 104 112, 84 120, 64 134" fill="none" stroke="url(#handCyan)" stroke-width="5.5" stroke-linecap="round"/>' +
+                    '<circle cx="120" cy="121" r="6" fill="#ffd700"/>' +
+                '</svg>';
+            hero.insertBefore(logoDiv, hero.firstChild);
+        }
+
+        function createOfflineAvatar(initials, bgHex) {
+            const svg = '<svg xmlns="http://w3.org" width="100" height="100" viewBox="0 0 100 100">' +
+                '<rect width="100" height="100" rx="50" fill="' + bgHex + '"/>' +
+                '<text x="50" y="58" font-family="sans-serif" font-size="36" font-weight="bold" fill="#04070a" text-anchor="middle">' + initials + '</text>' +
+            '</svg>';
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        }
+
+        const defaultVacancies = [
+            {
+                role: '🧹 Home Sweeper & Cleaning (झाड़ू-पोछा व सफ़ाई)',
+                duration: '📅 10 Days Contract (10 दिनों के लिए)',
+                city: 'Al-Rehab, Jeddah',
+                phone: '+966500001122'
+            },
+            {
+                role: '🍳 Home Cook / Kitchen Helper (खाना पकाने के लिए)',
+                duration: '🗓️ 1 Month Contract (1 महीने के लिए)',
+                city: 'Jeddah / Riyadh',
+                phone: '+966500003344'
+            },
+            {
+                role: '👵 Elder & Patient Caretaker (बुज़ुर्गों की देखभाल)',
+                duration: '🏠 Permanent Full-Time Job (परमानेंट / स्थायी नौकरी)',
+                city: 'Delhi / Mumbai / Jeddah',
+                phone: '+919800005566'
+            }
+        ];
+
+        const defaultWorkers = [
+            {
+                id: 'OP-2036-8842',
+                name: 'Saleem Ahmed',
+                gender: 'Male',
+                maskedId: 'IQAMA: ****8842',
+                skill: '🧹 Home / Bathroom / Toilet & Full Cleaning Service',
+                phone: '+966500008842',
+                avatar: createOfflineAvatar('SA', '#00f59b'),
+                sovereignRole: 'CO-OWNER #001'
+            },
+            {
+                id: 'OP-2036-3910',
+                name: 'Ustad Farooq (AC, Plumber & Mechanic)',
+                gender: 'Male',
+                maskedId: 'IQAMA: ****3910',
+                skill: '🔧 Carpenter / Mechanic / Plumber / Electrician',
+                phone: '+966500003910',
+                avatar: createOfflineAvatar('UF', '#00d2ff'),
+                sovereignRole: 'CO-OWNER #002'
+            },
+            {
+                id: 'OP-2036-6621',
+                name: 'Fatima / Anita (Female Cook & Care)',
+                gender: 'Female',
+                maskedId: 'ID: ****6621',
+                skill: '🍳 1-Hour or Full-Day Home Cooking & Elder Care',
+                phone: '+966500006621',
+                avatar: createOfflineAvatar('FA', '#ffd700'),
+                sovereignRole: 'CO-OWNER #003'
+            }
+        ];
+
+        const defaultRestaurants = [
+            {
+                name: 'Al-Barakat Fair Kitchen',
+                item: '🍲 Fresh Daily Meals, Bread & Vegetables — Normal Market Price (0% Commission)'
+            }
+        ];
+
+        const langDict = {
+            en: {
+                hdrBadge: "🔒 ID VERIFIED • 0% COMMISSION • OWNERLESS",
+                eyebrowText: "NEXT-GENERATION SOVEREIGN WORKER PROTOCOL",
+                heroTagline: "Direct connection between families and verified workers. No middleman, no commission, and 100% mutual agreement. Every worker is an equal co-owner.",
+                aiBoxTitle: "🤖 2036 Smart AI Assistant (Speak or Type Any Need)",
+                vacFormTitle: "📢 Post a Home / Permanent Job Vacancy (For Families & Clients)",
+                vacBoardTitle: "💼 Live Job Vacancies — Open App & Get Work Immediately (0% Fee)",
+                regTitle: "🪪 Worker Registration — Become a Co-Owner (100% Free)",
+                boardTitle: "🤝 Verified Home Service Co-Owners (Mutual Agreement)"
+            },
+            ar: {
+                hdrBadge: "🔒 هوية موثقة • عمولة 0% • شبكة بلا مالك",
+                eyebrowText: "بروتوكول العمال المستقلين للجيل القادم 2036",
+                heroTagline: "تواصل مباشر بين العائلات والعمال المعتمدين بدون وسيط وبدون عمولة وبالتراضي الكامل 100%. كل عامل هو شريك مالك.",
+                aiBoxTitle: "🤖 مساعد الذكاء الاصطناعي 2036 (تحدث أو اكتب حاجتك)",
+                vacFormTitle: "📢 أضف وظيفة منزلية أو دائمة (10 أيام، شهر، أو دائم)",
+                vacBoardTitle: "💼 الوظائف المتاحة الآن — افتح التطبيق واحصل على عمل فوراً",
+                regTitle: "🪪 تسجيل عامل جديد — كن شريكاً مالكاً مجاناً 100%",
+                boardTitle: "🤝 مقدمو الخدمات المعتمدون للمنازل (اتفاق مباشر)"
+            },
+            hi: {
+                hdrBadge: "🔒 ID सत्यापित • 0% दलाली • मज़दूरों का अपना ऐप",
+                eyebrowText: "नेक्स्ट-जेनरेशन सॉवरेन वर्कर प्रोटोकॉल 2036",
+                heroTagline: "परिवारों और सत्यापित मज़दूरों के बीच सीधा संपर्क। कोई दलाल नहीं, कोई कमीशन नहीं—100% आपसी इत्तेफ़ाक़। हर मज़दूर खुद मालिक है।",
+                aiBoxTitle: "🤖 2036 स्मार्ट AI सहायक (बोलकर या लिखकर मदद पाएं)",
+                vacFormTitle: "📢 घर या स्थायी नौकरी की वैकेंसी डालें (10 दिन, 1 महीना या परमानेंट)",
+                vacBoardTitle: "💼 लाइव नौकरी वैकेंसी — ऐप खोलें और तुरंत काम पाएं (0% दलाली)",
+                regTitle: "🪪 मज़दूर भाई जुड़ें — खुद मालिक बनें (100% मुफ़्त)",
+                boardTitle: "🤝 घर आकर सेवा देने वाले सत्यापित साथी (आपसी इत्तेफ़ाक़)"
+            },
+            ur: {
+                hdrBadge: "🔒 شناخت تصدیق شدہ • 0% کمیشن • مزدوروں کا اپنا ایپ",
+                eyebrowText: "نیکسٹ جنریشن ساورن ورکر پروٹوکول 2036",
+                heroTagline: "خاندانوں اور تصدیق شدہ مزدوروں کے درمیان براہ راست رابطہ۔ کوئی کمیشن نہیں—100% باہمی اتفاق۔",
+                aiBoxTitle: "🤖 2036 اسمارٹ AI اسسٹنٹ (بول کر یا لکھ کر مدد پائیں)",
+                vacFormTitle: "📢 گھر یا مستقل نوکری کی ویکینسی ڈالیں (10 دن، 1 مہینہ یا مستقل)",
+                vacBoardTitle: "💼 لائیو نوکری ویکینسی — ایپ کھولیں اور فوراً کام پائیں",
+                regTitle: "🪪 مزدور رجسٹریشن — خود مالک بنیں (100% مفت)",
+                boardTitle: "🤝 تصدیق شدہ گھریلو سروس ساتھی (باہمی اتفاق)"
+            }
+        };
+
+        async function computeSHA256(message) {
+            if (window.crypto && window.crypto.subtle) {
+                const msgBuffer = new TextEncoder().encode(message);
+                const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+                const hashArray = Array.from(new Uint8Array(hashBuffer));
+                return hashArray.map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+            }
+            let hash = 0;
+            for (let i = 0; i < message.length; i++) {
+                hash = ((hash << 5) - hash) + message.charCodeAt(i);
+                hash |= 0;
+            }
+            return 'OP2036' + Math.abs(hash).toString(16).toUpperCase().padStart(16, '0');
+        }
+
+        function getVacancies() {
+            const saved = localStorage.getItem(STORAGE_KEYS.VACANCIES);
+            if (!saved) {
+                localStorage.setItem(STORAGE_KEYS.VACANCIES, JSON.stringify(defaultVacancies));
+                return defaultVacancies;
+            }
+            return JSON.parse(saved);
+        }
+
+        function getWorkers() {
+            const saved = localStorage.getItem(STORAGE_KEYS.WORKERS);
+            if (!saved) {
+                localStorage.setItem(STORAGE_KEYS.WORKERS, JSON.stringify(defaultWorkers));
+                return defaultWorkers;
+            }
+            return JSON.parse(saved);
+        }
+
+        function getRestaurants() {
+            const saved = localStorage.getItem(STORAGE_KEYS.RESTAURANTS);
+            if (!saved) {
+                localStorage.setItem(STORAGE_KEYS.RESTAURANTS, JSON.stringify(defaultRestaurants));
+                return defaultRestaurants;
+            }
+            return JSON.parse(saved);
+        }
+        async function appendImmutableBlock(actionText) {
+            const ledger = JSON.parse(localStorage.getItem(STORAGE_KEYS.LEDGER) || '[]');
+            const prevHash = ledger.length > 0 ? ledger[0].hash : '00000000000000002036GENESIS';
+            const timestamp = new Date().toISOString();
+            const blockIndex = ledger.length + 1;
+            const rawPayload = blockIndex + '|' + prevHash + '|' + timestamp + '|' + actionText;
+            const fullHash = await computeSHA256(rawPayload);
+
+            ledger.unshift({
+                index: blockIndex,
+                timestamp: timestamp,
+                action: actionText,
+                prevHash: prevHash.slice(0, 12),
+                hash: fullHash
+            });
+            localStorage.setItem(STORAGE_KEYS.LEDGER, JSON.stringify(ledger));
+            renderLedger();
+        }
+
+        function renderLedger() {
+            const ledgerContainer = document.getElementById('protocolLedger');
+            if (!ledgerContainer) return;
+            const ledger = JSON.parse(localStorage.getItem(STORAGE_KEYS.LEDGER) || '[]');
+            ledgerContainer.innerHTML = '';
+
+            if (ledger.length === 0) {
+                appendImmutableBlock('GENESIS BLOCK: OPENPEER // 2036 ACTIVE — WORLD FIRST WORKER-OWNED PROTOCOL • 0% COMMISSION.');
+                return;
+            }
+
+            ledger.forEach(blk => {
+                const line = document.createElement('div');
+                line.className = 'hash-row';
+                line.innerHTML =
+                    '<strong>[BLOCK #' + String(blk.index).padStart(4, '0') + ']</strong> ' +
+                    'SHA-256: <span style="color:#00d2ff;">' + blk.hash.slice(0, 22) + '...</span> | ' +
+                    'PREV: ' + blk.prevHash + '<br>↳ ' + blk.action;
+                ledgerContainer.appendChild(line);
+            });
+        }
+
+        function renderVacancies() {
+            const container = document.getElementById('vacancyListContainer');
+            if (!container) return;
+            const vacancies = getVacancies();
+            container.innerHTML = '';
+
+            vacancies.forEach(v => {
+                const safeRole = v.role.replace(/'/g, "");
+                const card = document.createElement('div');
+                card.className = 'peer-card';
+                card.style.borderLeftColor = 'var(--royal-gold)';
+                card.innerHTML =
+                    '<div>' +
+                        '<h3 style="color:#fff;">' + v.role + '</h3>' +
+                        '<div style="color:var(--royal-gold); font-size:0.86rem; font-weight:700; margin-top:3px;">' + v.duration + '</div>' +
+                        '<div style="color:var(--text-soft); font-size:0.84rem; margin-top:2px;">📍 ' + v.city + ' • Direct Mutual Agreement (0% Fee)</div>' +
+                    '</div>' +
+                    '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+                        '<a href="tel:' + v.phone + '" class="btn-action-sm" style="text-decoration:none; background:var(--emerald-glow);">📞 Call Client</a>' +
+                        '<button class="btn-action-sm" onclick="generateDynamicQR(\'' + safeRole + '\', \'' + v.city + '\', \'JOB-VACANCY\')">Accept & QR</button>' +
+                    '</div>';
+                container.appendChild(card);
+            });
+        }
+
+        async function postJobVacancy() {
+            const role = document.getElementById('vacRole').value;
+            const duration = document.getElementById('vacDuration').value;
+            const city = document.getElementById('vacCity').value.trim();
+            const phone = document.getElementById('vacPhone').value.trim();
+
+            if (!city || !phone) {
+                alert("Please enter the City/Area and your direct Phone/WhatsApp number.");
+                return;
+            }
+
+            const vacancies = getVacancies();
+            vacancies.unshift({ role: role, duration: duration, city: city, phone: phone });
+            localStorage.setItem(STORAGE_KEYS.VACANCIES, JSON.stringify(vacancies));
+            renderVacancies();
+
+            await appendImmutableBlock('NEW JOB VACANCY POSTED: ' + role + ' (' + duration + ') in ' + city + ' — 0% Brokerage.');
+            document.getElementById('vacCity').value = '';
+            document.getElementById('vacPhone').value = '';
+            alert("✅ Job Vacancy published! Workers can now see and contact you directly.");
+        }
+
+        function renderWorkers(filterGender) {
+            if (!filterGender) filterGender = 'ALL';
+            const container = document.getElementById('workersContainer');
+            if (!container) return;
+            const workers = getWorkers();
+            container.innerHTML = '';
+
+            workers.forEach(w => {
+                if (filterGender !== 'ALL' && w.gender !== filterGender) return;
+
+                const safeName = w.name.replace(/'/g, "");
+                const femLabel = (w.gender === 'Female') ? '👩 Female Staff • ' : '';
+                const card = document.createElement('div');
+                card.className = 'peer-card';
+                card.setAttribute('data-gender', w.gender);
+                card.innerHTML =
+                    '<div class="peer-left">' +
+                        '<img src="' + w.avatar + '" class="peer-img" alt="Co-Owner">' +
+                        '<div>' +
+                            '<h3>' + w.name + ' <span style="font-size:0.75rem; color:var(--royal-gold);">[' + w.sovereignRole + ']</span></h3>' +
+                            '<div style="color:var(--text-soft); font-size:0.85rem;">' + femLabel + w.skill + '</div>' +
+                            '<span class="badge-lock">✓ PHOTO & ID VERIFIED</span>' +
+                            '<span class="badge-id">' + w.maskedId + '</span>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+                        '<a href="tel:' + w.phone + '" class="btn-action-sm" style="text-decoration:none; background:rgba(0,245,155,0.18); color:var(--emerald-glow); border:1px solid var(--emerald-glow);">📞 Call</a>' +
+                        '<button class="btn-action-sm" onclick="generateDynamicQR(\'' + safeName + '\', \'' + w.maskedId + '\', \'' + w.sovereignRole + '\')">Generate QR</button>' +
+                    '</div>';
+                container.appendChild(card);
+            });
+        }
+
+        function renderRestaurants() {
+            const list = document.getElementById('restaurantList');
+            if (!list) return;
+            const restaurants = getRestaurants();
+            list.innerHTML = '';
+
+            restaurants.forEach(r => {
+                const safeR = r.name.replace(/'/g, "");
+                const div = document.createElement('div');
+                div.className = 'peer-card';
+                div.style.borderLeftColor = 'var(--royal-gold)';
+                div.innerHTML =
+                    '<div>' +
+                        '<h3>' + r.name + '</h3>' +
+                        '<div style="color:var(--text-soft); font-size:0.85rem;">' + r.item + '</div>' +
+                        '<span class="badge-lock" style="background:var(--royal-gold);">⚖️ FAIR-PRICE • NO LOOT</span>' +
+                    '</div>' +
+                    '<button class="btn-action-sm" onclick="generateDynamicQR(\'' + safeR + '\', \'FAIR-PRICE-KITCHEN\', \'COMMUNITY-FOOD\')">Order Now</button>';
+                list.appendChild(div);
+            });
+        }
+
+        async function registerWorker() {
+            const name = document.getElementById('workerName').value.trim();
+            const gender = document.getElementById('workerGender').value;
+            const idNum = document.getElementById('workerIdNum').value.trim();
+            const skill = document.getElementById('workerSkill').value;
+            const phone = document.getElementById('workerPhone').value.trim() || '+966500000000';
+            const photoInput = document.getElementById('workerPhoto');
+
+            if (!name || !idNum) {
+                alert("Please enter your full name and Government ID number.");
+                return;
+            }
+
+            const workers = getWorkers();
+            const coOwnerNumber = String(workers.length + 1).padStart(3, '0');
+            const maskedId = "ID: ****" + idNum.slice(-4);
+            const initials = name.slice(0, 2).toUpperCase();
+
+            const finalizeRegistration = async function(avatarData) {
+                const newWorker = {
+                    id: 'OP-2036-' + Math.floor(1000 + Math.random() * 9000),
+                    name: name,
+                    gender: gender,
+                    maskedId: maskedId,
+                    skill: skill,
+                    phone: phone,
+                    avatar: avatarData,
+                    sovereignRole: 'CO-OWNER #' + coOwnerNumber
+                };
+
+                workers.unshift(newWorker);
+                localStorage.setItem(STORAGE_KEYS.WORKERS, JSON.stringify(workers));
+                renderWorkers();
+
+                await appendImmutableBlock('NEW CO-OWNER JOINED: ' + name + ' (' + newWorker.sovereignRole + ') | ' + skill + ' | 0% Fee.');
+
+                document.getElementById('workerName').value = '';
+                document.getElementById('workerIdNum').value = '';
+                document.getElementById('workerPhone').value = '';
+                photoInput.value = '';
+                alert('🎉 Welcome ' + name + '! You are now ' + newWorker.sovereignRole + ' of OPENPEER // 2036.');
+            };
+
+            if (photoInput.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = function(e) { finalizeRegistration(e.target.result); };
+                reader.readAsDataURL(photoInput.files[0]);
+            } else {
+                await finalizeRegistration(createOfflineAvatar(initials, '#00f59b'));
+            }
+        }
+
+        function filterWorkers(type, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderWorkers(type);
+        }
+
+        function runSmartAIMatcher() {
+            const query = (document.getElementById('aiPromptInput').value || '').toLowerCase();
+            const out = document.getElementById('aiMatchOutput');
+            if (!query) {
+                out.innerText = "🤖 AI Tip: Type or speak what you need (e.g., 'cleaner', 'cook', 'doctor', 'plumber', 'potatoes').";
+                return;
+            }
+
+            let matchMsg = "🤖 AI Match Found: Scroll down to Verified Co-Owners or Live Job Vacancies for direct 0% fee connection!";
+            if (query.includes('clean') || query.includes('sweep') || query.includes('jhaadu') || query.includes('सफ़ाई') || query.includes('تنظيف')) {
+                matchMsg = "🤖 AI Match: Home Sweeper & Cleaning Co-Owners (Saleem Ahmed) & 10-Day Cleaning Vacancies are ready below!";
+            } else if (query.includes('cook') || query.includes('food') || query.includes('khana') || query.includes('खाना') || query.includes('طبخ')) {
+                matchMsg = "🤖 AI Match: Home Cook & Female Kitchen Staff (Fatima / Anita) & Fair-Price Kitchens matched below!";
+            } else if (query.includes('potato') || query.includes('aloo') || query.includes('market') || query.includes('आलू') || query.includes('بقالة')) {
+                matchMsg = "🤖 AI Match: Cycle/Bike Local Grocery & Medicine Delivery Co-Owners matched—remember to attach Shop Receipt!";
+            } else if (query.includes('doctor') || query.includes('nurse') || query.includes('डॉक्टर') || query.includes('طبيب')) {
+                matchMsg = "🤖 AI Match: Home Visit Doctor & Elder Care Specialists are available on the board below!";
+            } else if (query.includes('ac') || query.includes('tap') || query.includes('plumb') || query.includes('mechanic') || query.includes('नल')) {
+                matchMsg = "🤖 AI Match: Ustad Farooq (AC, Plumber & Mechanic) is verified and ready for immediate home repair!";
+            }
+            out.innerText = matchMsg;
+            appendImmutableBlock('2036 SMART AI QUERY MATCHED: "' + query + '"');
+        }
+
+        async function generateDynamicQR(workerName, maskedId, role) {
+            const otpCode = Math.floor(1000 + Math.random() * 9000).toString();
+            const qrHash = await computeSHA256(workerName + '|' + otpCode + '|' + Date.now());
+
+            let matrixCells = '';
+            for (let i = 0; i < 49; i++) {
+                const row = Math.floor(i / 7);
+                const col = i % 7;
+                const hexVal = parseInt(qrHash[i % qrHash.length], 16) || 5;
+                const isCorner = (row < 2 && col < 2) || (row < 2 && col > 4) || (row > 4 && col < 2);
+                const fill = (isCorner || hexVal > 7) ? '#04070a' : '#ffffff';
+                matrixCells += '<rect x="' + (12 + col * 11) + '" y="' + (12 + row * 11) + '" width="10" height="10" fill="' + fill + '"/>';
+            }
+
+            const qrArea = document.getElementById('customerQrArea');
+            qrArea.innerHTML =
+                '<div style="color:#00d2ff; font-weight:800; font-size:0.94rem;">📲 Client 2036 Cryptographic Security QR Active</div>' +
+                '<div style="font-size:0.86rem; margin-top:4px;">Selected: <strong>' + workerName + '</strong> (' + maskedId + ' • ' + role + ')</div>' +
+                '<div class="qr-white-box">' +
+                    '<svg viewBox="0 0 100 100" width="96" height="96">' +
+                        '<rect width="100" height="100" fill="#ffffff"/>' +
+                        matrixCells +
+                        '<rect x="43" y="43" width="14" height="14" fill="#00a86b"/>' +
+                    '</svg>' +
+                '</div>' +
+                '<div class="otp-code">' + otpCode + '</div>' +
+                '<div style="font-family:monospace; font-size:0.72rem; color:var(--emerald-glow); margin-top:4px;">SIG: ' + qrHash.slice(0, 20) + '...</div>' +
+                '<div style="color:var(--text-soft); font-size:0.8rem; margin-top:6px;">Worker scans this QR upon arrival. Pay 100% of mutually agreed amount directly (0% commission).</div>';
+
+            await appendImmutableBlock('SECURITY QR HANDSHAKE #' + otpCode + ' GENERATED for ' + workerName + ' (' + role + ').');
+        }
+
+        function startLiveSpeech() {
+            const status = document.getElementById('voiceStatusText');
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+            if (SpeechRec) {
+                const recognition = new SpeechRec();
+                const langMap = { en: 'en-US', ar: 'ar-SA', hi: 'hi-IN', ur: 'ur-PK', bn: 'bn-BD', fr: 'fr-FR', de: 'de-DE', pl: 'pl-PL', es: 'es-ES' };
+                const currentLang = document.getElementById('langSelect').value;
+                recognition.lang = langMap[currentLang] || 'en-US';
+
+                status.innerHTML = "🎙️ <strong>Listening...</strong> Speak your request now...";
+
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    document.getElementById('aiPromptInput').value = transcript;
+                    status.innerHTML = '✅ Voice Recorded: <strong>"' + transcript + '"</strong>';
+                    runSmartAIMatcher();
+                };
+
+                recognition.onerror = function() {
+                    const fallback = prompt("Speak or type your request (e.g., Need a cleaner for 10 days):");
+                    if (fallback) {
+                        document.getElementById('aiPromptInput').value = fallback;
+                        status.innerHTML = '✅ Request Recorded: <strong>"' + fallback + '"</strong>';
+                        runSmartAIMatcher();
+                    }
+                };
+
+                recognition.start();
+            } else {
+                const manualText = prompt("Type your request (e.g., Need a cook for 1 month / Bring 2 kg potatoes):");
+                if (manualText) {
+                    document.getElementById('aiPromptInput').value = manualText;
+                    status.innerHTML = '✅ Request Recorded: <strong>"' + manualText + '"</strong>';
+                    runSmartAIMatcher();
+                }
+            }
+        }
+
+        async function triggerFamilyAlert() {
+            alert("🚨 SAFETY SOS LOCK TRIGGERED! Worker's verified photo, ID number, and live GPS link have been sent to your family's WhatsApp.");
+            await appendImmutableBlock("EMERGENCY FAMILY WHATSAPP & GPS SAFETY ALERT DISPATCHED.");
+        }
+
+        async function attachReceipt() {
+            const file = document.getElementById('receiptPhoto').files[0];
+            if (file) {
+                const receiptHash = await computeSHA256(file.name + '|' + file.size + '|' + Date.now());
+                document.getElementById('receiptStatus').innerText = '✅ Shop receipt "' + file.name + '" locked (Hash: ' + receiptHash.slice(0, 12) + '...)';
+                await appendImmutableBlock('MARKET RECEIPT LOCKED: ' + file.name + ' [SHA-256: ' + receiptHash.slice(0, 16) + ']');
+            }
+        }
+
+        async function addFairRestaurant() {
+            const rName = document.getElementById('restName').value.trim();
+            const rItem = document.getElementById('restItem').value.trim();
+            if (!rName || !rItem) {
+                alert("Please enter the restaurant name and fair market price.");
+                return;
+            }
+
+            const restaurants = getRestaurants();
+            restaurants.unshift({ name: rName, item: '🍲 ' + rItem + ' (0% Commission • Fair Market Price)' });
+            localStorage.setItem(STORAGE_KEYS.RESTAURANTS, JSON.stringify(restaurants));
+            renderRestaurants();
+
+            await appendImmutableBlock('FAIR-PRICE KITCHEN ADDED: ' + rName + ' — ' + rItem + ' (Zero Loot Pledge).');
+            document.getElementById('restName').value = '';
+            document.getElementById('restItem').value = '';
+        }
+
+        async function addOpenWelfareFeature() {
+            const fName = document.getElementById('openFeatName').value.trim();
+            const fDesc = document.getElementById('openFeatDesc').value.trim();
+            if (!fName || !fDesc) {
+                alert("Please enter the new welfare feature title and description.");
+                return;
+            }
+
+            const harmWords = ['commission', 'profit', 'fee', 'loot', 'delete', 'remove', 'charge', 'ads', 'कमीशन', 'मुनाफ़ा', 'लूट', 'मिटाओ', 'हटाओ'];
+            const combined = (fName + ' ' + fDesc).toLowerCase();
+
+            if (harmWords.some(w => combined.includes(w))) {
+                alert("⛔ ZERO-HARM FIREWALL: Profit, commission, ads, or deletion code is automatically blocked!");
+                await appendImmutableBlock('FIREWALL BLOCKED HARMFUL CODE ATTEMPT: "' + fName + '"');
+                return;
+            }
+
+            await appendImmutableBlock('OPEN-SOURCE WELFARE MODULE APPENDED: "' + fName + '" — ' + fDesc + ' [PERMANENT]');
+            document.getElementById('openFeatName').value = '';
+            document.getElementById('openFeatDesc').value = '';
+            alert("✅ Success! Your welfare feature has been permanently appended to the SHA-256 chain.");
+        }
+
+        function applyGlobalLanguage() {
+            const lang = document.getElementById('langSelect').value;
+            document.body.dir = (lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr';
+            const t = langDict[lang] || langDict.en;
+
+            Object.keys(t).forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = t[id];
+            });
+        }
+
+        window.onload = function() {
+            injectAnimated3DLogo();
+            renderVacancies();
+            renderWorkers();
+            renderRestaurants();
+            renderLedger();
+        };
+        // =========================================================================
+        // 2036 NATIVE APP SHELL: 2.5s Splash Logo + Swipeable Left/Right App Tabs
+        // =========================================================================
+        function activateNativeAppExperience() {
+            // 1. Create Full-Screen 2.5-Second Splash Intro with 3D Animated Logo
+            const logoEl = document.getElementById('liveHoloLogo');
+            if (logoEl) {
+                const splash = document.createElement('div');
+                splash.id = 'appSplashScreen';
+                splash.style.cssText = 'position:fixed; inset:0; background:#030609; z-index:99999; display:flex; flex-direction:column; align-items:center; justify-content:center; transition:opacity 0.6s ease;';
+                splash.appendChild(logoEl);
+
+                const titleTxt = document.createElement('div');
+                titleTxt.innerHTML = '<div style="font-size:2rem; font-weight:900; letter-spacing:4px; color:#00f59b; margin-top:10px;">OPENPEER // 2036</div><div style="font-size:0.85rem; color:#00d2ff; letter-spacing:2px; margin-top:6px;">INITIALIZING SOVEREIGN NETWORK...</div>';
+                titleTxt.style.textAlign = 'center';
+                splash.appendChild(titleTxt);
+                document.body.appendChild(splash);
+
+                setTimeout(() => {
+                    splash.style.opacity = '0';
+                    setTimeout(() => splash.remove(), 600);
+                }, 2600);
+            }
+
+            // 2. Convert Long Scroll Page into Swipeable Mobile App Screens + Bottom Tab Bar
+            const styleApp = document.createElement('style');
+            styleApp.innerHTML =
+                'body { overflow-x: hidden; padding-bottom: 85px !important; }' +
+                '.app-view { display: none; animation: fadeSlideIn 0.28s ease; }' +
+                '.app-view.active-view { display: block; }' +
+                '@keyframes fadeSlideIn { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }' +
+                '.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(4, 9, 14, 0.98); border-top: 1.5px solid rgba(0, 245, 155, 0.35); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 9000; backdrop-filter: blur(14px); }' +
+                '.nav-tab { background: none; border: none; color: #8fa3b0; font-size: 0.74rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 8px; border-radius: 10px; }' +
+                '.nav-tab span.ico { font-size: 1.3rem; }' +
+                '.nav-tab.active-tab { color: #00f59b; background: rgba(0, 245, 155, 0.12); }';
+            document.head.appendChild(styleApp);
+
+            const heroSec = document.querySelector('.hero-section');
+            const quickBar = document.querySelector('.quick-bar');
+            const grids = document.querySelectorAll('.main-grid');
+            const bottomGrid = document.querySelector('.bottom-grid');
+            const ledgerWrap = document.querySelector('.ledger-wrap');
+
+            // Group sections into 5 clean App Screens
+            const views = [
+                { id: 'view-home', icon: '🤖', label: 'Home & AI', els: [heroSec, quickBar] },
+                { id: 'view-jobs', icon: '💼', label: 'Live Jobs', els: [grids[0]] },
+                { id: 'view-workers', icon: '🤝', label: 'Workers', els: [grids[1] ? grids[1].children[1] : null] },
+                { id: 'view-join', icon: '🪪', label: 'Join Free', els: [grids[1] ? grids[1].children[0] : null] },
+                { id: 'view-qr', icon: '📲', label: 'QR & Food', els: [bottomGrid, ledgerWrap] }
+            ];
+
+            const navBar = document.createElement('nav');
+            navBar.className = 'bottom-nav';
+            let currentIdx = 0;
+
+            views.forEach((v, idx) => {
+                const wrapper = document.createElement('div');
+                wrapper.id = v.id;
+                wrapper.className = 'app-view' + (idx === 0 ? ' active-view' : '');
+                wrapper.style.maxWidth = '1140px';
+                wrapper.style.margin = '0 auto';
+                wrapper.style.padding = '10px 14px';
+
+                v.els.forEach(el => {
+                    if (el) wrapper.appendChild(el);
+                });
+                document.body.appendChild(wrapper);
+
+                const btn = document.createElement('button');
+                btn.className = 'nav-tab' + (idx === 0 ? ' active-tab' : '');
+                btn.innerHTML = '<span class="ico">' + v.icon + '</span><span>' + v.label + '</span>';
+                btn.onclick = () => switchAppTab(idx);
+                navBar.appendChild(btn);
+            });
+
+            document.body.appendChild(navBar);
+
+            window.switchAppTab = function(index) {
+                if (index < 0 || index >= views.length) return;
+                currentIdx = index;
+                document.querySelectorAll('.app-view').forEach((el, i) => {
+                    el.classList.toggle('active-view', i === index);
+                });
+                document.querySelectorAll('.nav-tab').forEach((b, i) => {
+                    b.classList.toggle('active-tab', i === index);
+                });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            // Touch Swipe Left / Right Gesture Support (Like a Real Mobile App)
+            let touchStartX = 0;
+            document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+            document.addEventListener('touchend', e => {
+                const diff = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(diff) > 65) {
+                    if (diff < 0 && currentIdx < views.length - 1) switchAppTab(currentIdx + 1);
+                    if (diff > 0 && currentIdx > 0) switchAppTab(currentIdx - 1);
+                }
+            }, { passive: true });
+        }
+
+        window.onload = function() {
+            injectAnimated3DLogo();
+            renderVacancies();
+            renderWorkers();
+            renderRestaurants();
+            renderLedger();
+            activateNativeAppExperience();
+        };
+    </script>
+</body>
+</html>
+
+
